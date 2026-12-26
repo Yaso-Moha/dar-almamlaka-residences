@@ -1,0 +1,6 @@
+previews/
+previews_v2/
+*.mp4
+*.webm
+.DS_Store
+Thumbs.db
