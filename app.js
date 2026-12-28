@@ -41,7 +41,7 @@ const ALL_ROOMS = [
     en: { name: 'Master Suite', sub: 'Backlit travertine, walk-in dressing & pool terrace · 86 m²', floorLabel: 'FIRST FLOOR' },
     ar: { name: 'الجناح الملكي الرئيسي', sub: 'جدار ترافرتين مضاء وغرفة ملابس وتراس · 86 م²', floorLabel: 'الدور الأول' }
   },
-  // Extra rooms — auto-activate instantly when you drop the Flow JPG into 03_panoramas_360/!
+  // Extra rooms — auto-activate when panorama JPGs are present in 03_panoramas_360/
   {
     id: 'kitchen', num: '05', floor: 'ground',
     x: 71, y: 32.5,
@@ -130,7 +130,7 @@ const I18N = {
     navArrival: 'ARRIVAL', navGround: 'GROUND', navFirst: 'FIRST',
     viewArrival: 'ARRIVAL', viewGround: 'GROUND FLOOR', viewFirst: 'FIRST FLOOR',
     bookViewing: 'BOOK A VIEWING', chooseRoom: 'Choose a room', roomsLabel: 'Rooms',
-    eyebrow: 'RIYADH SIGNATURE RESIDENCE · VEO 3.1 CINEMA EDITION',
+    eyebrow: 'RIYADH SIGNATURE RESIDENCE · INTERACTIVE EDITION',
     exploreVilla: 'Explore Villa 01', exploreSub: 'Al-Diriyah · 1,240 m² · SAR 28.5M',
     dragHint: 'DRAG TO LOOK AROUND · SCROLL TO ZOOM',
     dragHintTouch: 'SWIPE TO LOOK · PINCH TO ZOOM',
@@ -144,7 +144,7 @@ const I18N = {
     navArrival: 'الواجهة', navGround: 'الأرضي', navFirst: 'الأول',
     viewArrival: 'الواجهة الرئيسية', viewGround: 'الدور الأرضي', viewFirst: 'الدور الأول',
     bookViewing: 'احجز معاينة', chooseRoom: 'اختر الغرفة', roomsLabel: 'الغرف',
-    eyebrow: 'إقامة فاخرة في الرياض · نسخة السينما VEO 3.1',
+    eyebrow: 'إقامة فاخرة في الرياض · تجربة تفاعلية',
     exploreVilla: 'استكشف فيلا 01', exploreSub: 'الدرعية · 1,240 م² · 28.5 مليون ريال',
     dragHint: 'اسحب للاستكشاف · عجلة الماوس للتقريب',
     dragHintTouch: 'اسحب للاستكشاف · قرّب بإصبعين',
@@ -159,7 +159,7 @@ const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || 'ontouch
 const transitionLoader = document.getElementById('transitionLoader');
 
 // =========================================================================
-// REAL VEO 3.1 FORWARD + REVERSE DRONE TRANSITION PLAYER
+// FORWARD + REVERSE AERIAL TRANSITION PLAYER
 // =========================================================================
 function playVideoOnce(vid) {
   return new Promise((resolve) => {
@@ -204,13 +204,13 @@ async function goToFloor(target) {
   arrivalBottomBar.classList.add('hidden');
   dropdownMenu.classList.add('hidden');
 
-  // Lock cutaways to night during morph so lighting matches Veo video frames pixel-for-pixel!
+  // Lock cutaways to night during transition so lighting matches video frames pixel-for-pixel!
   if (target !== 'arrival' || currentFloor !== 'arrival') {
     applyLighting(100);
     lightingSlider.value = 100;
   }
 
-  // Chain real Veo 3.1 videos seamlessly for every possible jump!
+  // Chain aerial transition videos seamlessly for every floor jump
   if (currentFloor === 'arrival' && target === 'ground') {
     await playVideoOnce(vids.a2g);
   } else if (currentFloor === 'ground' && target === 'arrival') {
