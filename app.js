@@ -129,10 +129,11 @@ const I18N = {
     brandTitle: 'DAR AL-MAMLAKA', villaTag: 'VILLA 01', locationTag: 'AL-DIRIYAH, RIYADH',
     navArrival: 'ARRIVAL', navGround: 'GROUND', navFirst: 'FIRST',
     viewArrival: 'ARRIVAL', viewGround: 'GROUND FLOOR', viewFirst: 'FIRST FLOOR',
-    bookViewing: 'BOOK A VIEWING', chooseRoom: 'Choose a room',
+    bookViewing: 'BOOK A VIEWING', chooseRoom: 'Choose a room', roomsLabel: 'Rooms',
     eyebrow: 'RIYADH SIGNATURE RESIDENCE · VEO 3.1 CINEMA EDITION',
     exploreVilla: 'Explore Villa 01', exploreSub: 'Al-Diriyah · 1,240 m² · SAR 28.5M',
     dragHint: 'DRAG TO LOOK AROUND · SCROLL TO ZOOM',
+    dragHintTouch: 'SWIPE TO LOOK · PINCH TO ZOOM',
     privateOffice: 'PRIVATE CLIENT OFFICE · RIYADH', reserveViewing: 'Reserve Private Viewing',
     unitLabel: 'Residence', baseLabel: 'Base Valuation', taxLabel: 'ZATCA RETT / Tax (5%)', totalLabel: 'Total Allocation',
     fullName: 'Full Name', contact: 'WhatsApp or Email', confirmBtn: 'CONFIRM APPOINTMENT',
@@ -142,10 +143,11 @@ const I18N = {
     brandTitle: 'دار المملكة', villaTag: 'فيلا 01', locationTag: 'الدرعية، الرياض',
     navArrival: 'الواجهة', navGround: 'الأرضي', navFirst: 'الأول',
     viewArrival: 'الواجهة الرئيسية', viewGround: 'الدور الأرضي', viewFirst: 'الدور الأول',
-    bookViewing: 'احجز معاينة', chooseRoom: 'اختر الغرفة',
+    bookViewing: 'احجز معاينة', chooseRoom: 'اختر الغرفة', roomsLabel: 'الغرف',
     eyebrow: 'إقامة فاخرة في الرياض · نسخة السينما VEO 3.1',
     exploreVilla: 'استكشف فيلا 01', exploreSub: 'الدرعية · 1,240 م² · 28.5 مليون ريال',
     dragHint: 'اسحب للاستكشاف · عجلة الماوس للتقريب',
+    dragHintTouch: 'اسحب للاستكشاف · قرّب بإصبعين',
     privateOffice: 'مكتب كبار الشخصيات · الرياض', reserveViewing: 'حجز معاينة خاصة',
     unitLabel: 'الوحدة', baseLabel: 'القيمة الأساسية', taxLabel: 'ضريبة التصرفات (5%)', totalLabel: 'الإجمالي',
     fullName: 'الاسم الكامل', contact: 'واتساب أو البريد', confirmBtn: 'تأكيد الموعد',
@@ -153,24 +155,31 @@ const I18N = {
   }
 };
 
+const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+const transitionLoader = document.getElementById('transitionLoader');
+
 // =========================================================================
 // REAL VEO 3.1 FORWARD + REVERSE DRONE TRANSITION PLAYER
 // =========================================================================
 function playVideoOnce(vid) {
   return new Promise((resolve) => {
     vid.currentTime = 0;
-    vid.classList.add('playing');
+    const onWait = () => transitionLoader?.classList.remove('hidden');
+    const onPlay = () => transitionLoader?.classList.add('hidden');
     const done = () => {
       vid.removeEventListener('ended', done);
+      vid.removeEventListener('waiting', onWait);
+      vid.removeEventListener('playing', onPlay);
+      transitionLoader?.classList.add('hidden');
       vid.classList.remove('playing');
       resolve();
     };
+    vid.addEventListener('waiting', onWait);
+    vid.addEventListener('playing', onPlay);
     vid.addEventListener('ended', done);
-    vid.play().catch(() => {
-      vid.removeEventListener('ended', done);
-      vid.classList.remove('playing');
-      resolve();
-    });
+    vid.classList.add('playing');
+    if (vid.readyState < 3) onWait();
+    vid.play().catch(done);
   });
 }
 
@@ -323,17 +332,19 @@ let renderer, scene, camera, sphere, loader;
 let isOpen = false, isDrag = false, px = 0, py = 0;
 let lon = 180, lat = 0, tLon = 180, tLat = 0, tFov = 70, raf = null;
 let autoDir = 1, hasDragged = false;
+const activePointers = new Map();
+let lastPinchDist = null;
 const LON_MIN = 112, LON_MAX = 248; // Clean front arc — hides wrap seam completely!
 const LAT_MIN = -14, LAT_MAX = 14;  // Keeps ceiling & floor lines architecturally straight!
 
 function initThree() {
   if (renderer) return;
-  renderer = new THREE.WebGLRenderer({ canvas: panoCanvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer = new THREE.WebGLRenderer({ canvas: panoCanvas, antialias: !isTouchDevice, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isTouchDevice ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(70, 16 / 9, 1, 1100);
-  const geo = new THREE.SphereGeometry(500, 64, 40);
+  const geo = new THREE.SphereGeometry(500, isTouchDevice ? 48 : 64, isTouchDevice ? 32 : 40);
   geo.scale(-1, 1, 1);
   sphere = new THREE.Mesh(geo, new THREE.MeshBasicMaterial());
   scene.add(sphere);
@@ -341,15 +352,45 @@ function initThree() {
 
   viewerWrap.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button')) return;
-    isDrag = true; hasDragged = true; px = e.clientX; py = e.clientY; dragHint.classList.add('faded');
+    viewerWrap.setPointerCapture?.(e.pointerId);
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 1) {
+      isDrag = true; hasDragged = true; px = e.clientX; py = e.clientY; dragHint.classList.add('faded');
+    } else if (activePointers.size === 2) {
+      isDrag = false;
+      const pts = [...activePointers.values()];
+      lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    }
   });
   window.addEventListener('pointermove', (e) => {
-    if (!isDrag || !isOpen) return;
-    tLon = THREE.MathUtils.clamp(tLon - (e.clientX - px) * 0.16, LON_MIN, LON_MAX);
-    tLat = THREE.MathUtils.clamp(tLat + (e.clientY - py) * 0.1, LAT_MIN, LAT_MAX);
+    if (!isOpen || !activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 2) {
+      const pts = [...activePointers.values()];
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (lastPinchDist !== null) {
+        tFov = THREE.MathUtils.clamp(tFov - (dist - lastPinchDist) * 0.14, 46, 74);
+      }
+      lastPinchDist = dist;
+      return;
+    }
+    if (!isDrag) return;
+    const sens = isTouchDevice ? 0.24 : 0.16;
+    tLon = THREE.MathUtils.clamp(tLon - (e.clientX - px) * sens, LON_MIN, LON_MAX);
+    tLat = THREE.MathUtils.clamp(tLat + (e.clientY - py) * (sens * 0.62), LAT_MIN, LAT_MAX);
     px = e.clientX; py = e.clientY;
   });
-  window.addEventListener('pointerup', () => { isDrag = false; });
+  const endPointer = (e) => {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2) lastPinchDist = null;
+    if (activePointers.size === 0) isDrag = false;
+    else if (activePointers.size === 1) {
+      const [pt] = activePointers.values();
+      px = pt.x; py = pt.y; isDrag = true;
+    }
+  };
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
   viewerWrap.addEventListener('wheel', (e) => {
     if (!isOpen) return;
     e.preventDefault();
@@ -442,7 +483,11 @@ function applyLang(l) {
   document.documentElement.lang = l;
   document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   langToggle.textContent = l === 'en' ? 'AR' : 'EN';
-  document.querySelectorAll('[data-i18n]').forEach((el) => { if (I18N[l][el.dataset.i18n]) el.textContent = I18N[l][el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (key === 'dragHint' && isTouchDevice) { el.textContent = I18N[l].dragHintTouch; return; }
+    if (I18N[l][key]) el.textContent = I18N[l][key];
+  });
   updateHudLabel();
   renderPins();
   renderQuickCardsAndMenu();
@@ -459,19 +504,22 @@ document.getElementById('bookingForm').addEventListener('submit', (e) => {
   e.preventDefault(); document.getElementById('bookingSuccess').classList.remove('hidden'); e.target.reset();
 });
 window.addEventListener('resize', resizeThree);
+window.addEventListener('orientationchange', () => setTimeout(resizeThree, 150));
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeRoom(); bookingDrawer.classList.add('hidden'); } });
 
 applyLang('en');
 detectAvailableRooms();
 
-// Warm secondary full-quality transition videos quietly after initial hero loads (zero compression!)
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    [vids.g2a, vids.g2f, vids.f2g].forEach((v) => {
-      if (!v.classList.contains('playing') && v.readyState < 4) {
-        v.preload = 'auto';
-        v.load();
-      }
-    });
-  }, 600);
-});
+// Warm secondary full-quality transition videos on desktop only (mobile loads lazily to save cellular data & RAM!)
+if (!isTouchDevice) {
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      [vids.g2a, vids.g2f, vids.f2g].forEach((v) => {
+        if (!v.classList.contains('playing') && v.readyState < 4) {
+          v.preload = 'auto';
+          v.load();
+        }
+      });
+    }, 600);
+  });
+}
