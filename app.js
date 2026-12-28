@@ -7,85 +7,84 @@ import * as THREE from 'three';
 // =========================================================================
 const ALL_ROOMS = [
   {
-    id: 'majlis', num: '01', floor: 'ground',
+    id: 'majlis', slug: '01_majlis', num: '01', floor: 'ground',
     x: 29.5, y: 57.5, arrivalX: 50, arrivalY: 63,
     image: '03_panoramas_360/01_majlis.jpg',
     en: { name: 'Grand Majlis', sub: 'Double-height · Curved sofas, pool & KAFD sunset · 94 m²', floorLabel: 'GROUND FLOOR' },
     ar: { name: 'المجلس الرئيسي', sub: 'سقف مزدوج · كنب منحني وإطلالة المسبح وكافد · 94 م²', floorLabel: 'الدور الأرضي' }
   },
   {
-    id: 'pool', num: '02', floor: 'ground',
+    id: 'pool', slug: '02_pool', num: '02', floor: 'ground',
     x: 50, y: 85, arrivalX: 50, arrivalY: 79,
     image: '03_panoramas_360/02_pool.jpg',
     en: { name: 'Infinity Pool', sub: 'Heated travertine lap pool & twilight reflection · 24 m', floorLabel: 'GROUND FLOOR' },
     ar: { name: 'المسبح اللانهائي', sub: 'مسبح ترافرتين مدفأ بإضاءة مائية · 24 متر', floorLabel: 'الدور الأرضي' }
   },
   {
-    id: 'garage', num: '03', floor: 'ground',
+    id: 'garage', slug: '03_garage', num: '03', floor: 'ground',
     x: 27.5, y: 29.5,
     image: '03_panoramas_360/03_garage.jpg',
     en: { name: 'Two-Car Gallery', sub: 'Red Italian supercar & matte-black G-Class · 58 m²', floorLabel: 'GROUND FLOOR' },
     ar: { name: 'معرض السيارات الخاص', sub: 'سيارة رياضية حمراء وـ G-Class سوداء · 58 م²', floorLabel: 'الدور الأرضي' }
   },
   {
-    id: 'atrium', num: '04', floor: 'ground',
+    id: 'atrium', slug: '04_atrium', num: '04', floor: 'ground',
     x: 56, y: 58,
     image: '03_panoramas_360/04_atrium.jpg',
     en: { name: 'Grand Atrium & Piano', sub: 'Glossy black grand piano & curved marble stair · 72 m²', floorLabel: 'GROUND FLOOR' },
     ar: { name: 'البهو والبيانو الكبير', sub: 'بيانو أسود لامع ودرج رخامي مضاء · 72 م²', floorLabel: 'الدور الأرضي' }
   },
   {
-    id: 'master', num: '08', floor: 'first',
+    id: 'master', slug: '08_master', num: '08', floor: 'first',
     x: 25.5, y: 61.5, arrivalX: 31, arrivalY: 42,
     image: '03_panoramas_360/08_master.jpg',
     en: { name: 'Master Suite', sub: 'Backlit travertine, walk-in dressing & pool terrace · 86 m²', floorLabel: 'FIRST FLOOR' },
     ar: { name: 'الجناح الملكي الرئيسي', sub: 'جدار ترافرتين مضاء وغرفة ملابس وتراس · 86 م²', floorLabel: 'الدور الأول' }
   },
-  // Extra rooms — auto-activate when panorama JPGs are present in 03_panoramas_360/
   {
-    id: 'kitchen', num: '05', floor: 'ground',
+    id: 'kitchen', slug: '05_kitchen', num: '05', floor: 'ground',
     x: 71, y: 32.5,
     image: '03_panoramas_360/05_kitchen.jpg',
     en: { name: 'Show Kitchen', sub: 'Marble waterfall island & dark walnut cabinetry · 46 m²', floorLabel: 'GROUND FLOOR' },
     ar: { name: 'المطبخ المفتوح', sub: 'جزيرة رخام طبيعي وخزائن جوز فاخرة · 46 م²', floorLabel: 'الدور الأرضي' }
   },
   {
-    id: 'dining', num: '06', floor: 'ground',
+    id: 'dining', slug: '06_dining', num: '06', floor: 'ground',
     x: 71, y: 47.5,
     image: '03_panoramas_360/06_dining.jpg',
     en: { name: 'Formal Dining', sub: '10-seat courtyard dining salon & gold chandelier · 44 m²', floorLabel: 'GROUND FLOOR' },
     ar: { name: 'صالة الطعام الرسمية', sub: 'طاولة ضيافة لـ 10 أشخاص وثريا فاخرة · 44 م²', floorLabel: 'الدور الأرضي' }
   },
   {
-    id: 'pergola', num: '07', floor: 'ground',
+    id: 'pergola', slug: '07_pergola', num: '07', floor: 'ground',
     x: 86, y: 80.5,
     image: '03_panoramas_360/07_pergola.jpg',
     en: { name: 'Shaded Pergola', sub: 'Cedar lounge, firepit & pool terrace · 38 m²', floorLabel: 'GROUND FLOOR' },
     ar: { name: 'الجلسة الخارجية المظللة', sub: 'برجولا خشبية وموقد نار مطل على المسبح · 38 م²', floorLabel: 'الدور الأرضي' }
   },
   {
-    id: 'dressing', num: '09', floor: 'first',
+    id: 'dressing', slug: '09_dressing', num: '09', floor: 'first',
     x: 24, y: 29.5,
     image: '03_panoramas_360/09_dressing.jpg',
     en: { name: 'Walk-In Dressing', sub: 'Custom walnut wardrobes & marble island · 32 m²', floorLabel: 'FIRST FLOOR' },
     ar: { name: 'غرفة الملابس الفاخرة', sub: 'خزائن جوز وجزيرة مجوهرات رخامية · 32 م²', floorLabel: 'الدور الأول' }
   },
   {
-    id: 'spa', num: '10', floor: 'first',
+    id: 'spa', slug: '10_spa', num: '10', floor: 'first',
     x: 36, y: 26.5,
     image: '03_panoramas_360/10_spa.jpg',
     en: { name: 'Travertine Spa Bath', sub: 'Freestanding soaking tub & rainfall shower · 36 m²', floorLabel: 'FIRST FLOOR' },
     ar: { name: 'حمام السبا الرخامي', sub: 'حوض استحمام مستقل وغرفة بخار · 36 م²', floorLabel: 'الدور الأول' }
   },
   {
-    id: 'study', num: '11', floor: 'first',
+    id: 'study', slug: '11_study', num: '11', floor: 'first',
     x: 50, y: 31,
     image: '03_panoramas_360/11_study.jpg',
     en: { name: 'Executive Study', sub: 'Private library overlooking the double-height atrium · 34 m²', floorLabel: 'FIRST FLOOR' },
     ar: { name: 'المكتب التنفيذي', sub: 'مكتبة خاصة مطلة على البهو · 34 م²', floorLabel: 'الدور الأول' }
   },
   {
-    id: 'cinema', num: '13', floor: 'first',
+    id: 'cinema', slug: '13_cinema', num: '13', floor: 'first',
     x: 76, y: 47,
     image: '03_panoramas_360/13_cinema.jpg',
     en: { name: 'Private Cinema', sub: 'Acoustic Dolby lounge & dark walnut paneling · 40 m²', floorLabel: 'FIRST FLOOR' },
@@ -121,8 +120,48 @@ const vids = {
   a2g: document.getElementById('vidA2G'),
   g2a: document.getElementById('vidG2A'),
   g2f: document.getElementById('vidG2F'),
-  f2g: document.getElementById('vidF2G')
+  f2g: document.getElementById('vidF2G'),
+  room: document.getElementById('vidRoomTransition')
 };
+
+function playRoomVideo(src, holdLastFrame = false) {
+  return new Promise((resolve) => {
+    const vid = vids.room;
+    if (!vid || !src) { resolve(); return; }
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(guard);
+      vid.removeEventListener('ended', finish);
+      vid.removeEventListener('error', finish);
+      vid.removeEventListener('waiting', onWait);
+      vid.removeEventListener('playing', onPlay);
+      vid.removeEventListener('canplay', tryPlay);
+      transitionLoader?.classList.add('hidden');
+      if (!holdLastFrame) vid.classList.remove('playing');
+      resolve();
+    };
+    const onWait = () => transitionLoader?.classList.remove('hidden');
+    const onPlay = () => transitionLoader?.classList.add('hidden');
+    const tryPlay = () => {
+      vid.play().catch(finish);
+    };
+    // Hard failsafe so mobile never hangs forever if network stalls
+    const guard = setTimeout(finish, 6500);
+    vid.pause();
+    vid.src = src;
+    vid.currentTime = 0;
+    vid.load();
+    vid.addEventListener('ended', finish);
+    vid.addEventListener('error', finish);
+    vid.addEventListener('waiting', onWait);
+    vid.addEventListener('playing', onPlay);
+    vid.addEventListener('canplay', tryPlay, { once: true });
+    vid.classList.add('playing');
+    onWait();
+  });
+}
 
 const I18N = {
   en: {
@@ -307,10 +346,9 @@ function renderQuickCardsAndMenu() {
     const item = document.createElement('button');
     item.className = 'dropdown-item';
     item.innerHTML = `<span>${r.num} · ${r[currentLang].name}</span><span class="dropdown-badge">HD</span>`;
-    item.addEventListener('click', async () => {
+    item.addEventListener('click', () => {
       dropdownMenu.classList.add('hidden');
-      if (currentFloor !== r.floor) await goToFloor(r.floor);
-      openRoom360(idx);
+      openRoom360(idx, false);
     });
     dropdownMenu.appendChild(item);
   });
@@ -428,13 +466,70 @@ function loop360() {
   compassCone.setAttribute('transform', `rotate(${deg} 32 32)`);
 }
 
-async function openRoom360(idx) {
-  if (!availableRooms.length) return;
+function loadRoomTexture(src) {
+  return new Promise((resolve) => {
+    loader.load(src, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.generateMipmaps = false;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      if (sphere.material.map) sphere.material.map.dispose();
+      sphere.material.map = tex;
+      sphere.material.needsUpdate = true;
+      resolve();
+    }, undefined, () => resolve());
+  });
+}
+
+async function openRoom360(idx, skipVideo = false) {
+  if (!availableRooms.length || isTransitioning) return;
   activeRoomIdx = (idx + availableRooms.length) % availableRooms.length;
   const r = availableRooms[activeRoomIdx];
   const label = r[currentLang];
 
-  // Clean, instant modal reveal (ZERO blurry low-res CSS zoom!)
+  initThree();
+  const texPromise = loadRoomTexture(r.image);
+
+  if (!skipVideo && r.slug) {
+    isTransitioning = true;
+    dropdownMenu.classList.add('hidden');
+    pinsOverlay.classList.add('hidden-during-flight');
+    arrivalBottomBar.classList.add('hidden');
+    roomDropdownWrap.classList.add('hidden');
+    lightingBar.classList.add('hidden');
+
+    // Travel smoothly to the room's floor first if clicked from Arrival/other floor
+    if (currentFloor !== r.floor) {
+      applyLighting(100);
+      lightingSlider.value = 100;
+      if (currentFloor === 'arrival' && r.floor === 'ground') {
+        await playVideoOnce(vids.a2g);
+      } else if (currentFloor === 'arrival' && r.floor === 'first') {
+        await playVideoOnce(vids.a2g);
+        await playVideoOnce(vids.g2f);
+      } else if (currentFloor === 'ground' && r.floor === 'first') {
+        await playVideoOnce(vids.g2f);
+      } else if (currentFloor === 'first' && r.floor === 'ground') {
+        await playVideoOnce(vids.f2g);
+      }
+      setActiveStaticFloor(r.floor);
+      pinsOverlay.classList.add('hidden-during-flight');
+      roomDropdownWrap.classList.add('hidden');
+      lightingBar.classList.add('hidden');
+    } else {
+      // Snap cutaway to night to match video start frame pixel-for-pixel
+      applyLighting(100);
+      lightingSlider.value = 100;
+    }
+
+    await playRoomVideo(`05_room_transitions/${r.slug}_in.mp4`, true);
+    await texPromise;
+    isTransitioning = false;
+  } else {
+    await texPromise;
+  }
+
   cinemaFrame.classList.add('diving');
   document.getElementById('modalRoomKicker').textContent = `${I18N[currentLang].villaTag} · ${label.floorLabel} · ${r.num}`;
   document.getElementById('modalRoomTitle').textContent = label.name;
@@ -444,33 +539,45 @@ async function openRoom360(idx) {
   isOpen = true;
   hasDragged = false;
   autoDir = 1;
-  initThree();
   resizeThree();
   tLon = lon = 180; tLat = lat = 0; tFov = 70;
-  loader.load(r.image, (tex) => {
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.generateMipmaps = false;
-    tex.minFilter = THREE.LinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    if (sphere.material.map) sphere.material.map.dispose();
-    sphere.material.map = tex;
-    sphere.material.needsUpdate = true;
-  });
   if (raf) cancelAnimationFrame(raf);
   loop360();
+  // Release held end-frame cleanly once modal fade-in completes (zero flash!)
+  setTimeout(() => { if (isOpen) vids.room?.classList.remove('playing'); }, 420);
 }
 
-function closeRoom() {
+async function closeRoom(skipVideo = false) {
+  if (!isOpen && !skipVideo) return;
+  const r = availableRooms[activeRoomIdx];
   isOpen = false;
   roomModal.classList.add('hidden');
   cinemaFrame.classList.remove('diving');
   if (raf) { cancelAnimationFrame(raf); raf = null; }
+
+  if (!skipVideo && r && r.slug && !isTransitioning) {
+    isTransitioning = true;
+    setActiveStaticFloor(r.floor);
+    pinsOverlay.classList.add('hidden-during-flight');
+    roomDropdownWrap.classList.add('hidden');
+    lightingBar.classList.add('hidden');
+    applyLighting(100);
+    lightingSlider.value = 100;
+    await playRoomVideo(`05_room_transitions/${r.slug}_out.mp4`);
+    pinsOverlay.classList.remove('hidden-during-flight');
+    roomDropdownWrap.classList.remove('hidden');
+    lightingBar.classList.remove('hidden');
+    isTransitioning = false;
+  } else if (currentFloor !== 'arrival') {
+    pinsOverlay.classList.remove('hidden-during-flight');
+    roomDropdownWrap.classList.remove('hidden');
+    lightingBar.classList.remove('hidden');
+  }
 }
-document.getElementById('closeRoomModal').addEventListener('click', closeRoom);
-document.getElementById('roomModalBackdrop').addEventListener('click', closeRoom);
-document.getElementById('prevRoomBtn').addEventListener('click', () => openRoom360(activeRoomIdx - 1));
-document.getElementById('nextRoomBtn').addEventListener('click', () => openRoom360(activeRoomIdx + 1));
+document.getElementById('closeRoomModal').addEventListener('click', () => closeRoom(false));
+document.getElementById('roomModalBackdrop').addEventListener('click', () => closeRoom(false));
+document.getElementById('prevRoomBtn').addEventListener('click', () => openRoom360(activeRoomIdx - 1, true));
+document.getElementById('nextRoomBtn').addEventListener('click', () => openRoom360(activeRoomIdx + 1, true));
 
 // LANGUAGE & BOOKING
 const langToggle = document.getElementById('langToggle');
@@ -495,7 +602,7 @@ function applyLang(l) {
 langToggle.addEventListener('click', () => applyLang(currentLang === 'en' ? 'ar' : 'en'));
 
 const bookingDrawer = document.getElementById('bookingDrawer');
-const openBook = () => { closeRoom(); bookingDrawer.classList.remove('hidden'); };
+const openBook = () => { closeRoom(true); bookingDrawer.classList.remove('hidden'); };
 document.getElementById('openBookingBtn').addEventListener('click', openBook);
 document.getElementById('modalBookBtn').addEventListener('click', openBook);
 document.getElementById('closeDrawerBtn').addEventListener('click', () => bookingDrawer.classList.add('hidden'));

@@ -131,6 +131,7 @@ html[dir="rtl"] .room-dropdown-wrap { right: auto; left: 28px; }
   background: transparent;
 }
 .transition-vid.playing { opacity: 1; }
+.room-trans-vid { z-index: 18; }
 
 .arrival-vignette {
   position: absolute; inset: 0; z-index: 14; pointer-events: none;

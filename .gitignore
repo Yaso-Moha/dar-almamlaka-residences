@@ -2,6 +2,8 @@ previews/
 previews_v2/
 *.mp4
 !02_transitions/*.mp4
+!05_room_transitions/*_in.mp4
+!05_room_transitions/*_out.mp4
 *.webm
 .DS_Store
 Thumbs.db
