@@ -3,271 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DAR AL-MAMLAKA — Saudi Signature Residences (Cinema Edition)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090e'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23d6b272' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23d6b272'%3EDM%3C/text%3E%3C/svg%3E" />
+  <title>Dar Al-Mamlaka — Villa 01 Cinema Interactive Experience</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090807'/%3E%3Cpath d='M18 46V20l14-8 14 8v26h-6V23.5L32 19l-8 4.5V46h-6z' fill='%23e0b878'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <!-- Cinema Smooth Scroll (Lenis) + GSAP 3 ScrollTrigger -->
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.178.0/build/three.module.js"
+    }
+  }
+  </script>
 </head>
 <body>
-  <div id="cinemaCursor" class="cinema-cursor"></div>
-  <div class="scroll-rail"><div id="scrollFill" class="scroll-rail-fill"></div></div>
-
-  <!-- Floating Glass Top Bar -->
-  <nav class="top-nav">
-    <a href="#act1" class="brand-mark">
-      <div class="brand-box">DM</div>
-      <span class="brand-title" data-en="DAR AL-MAMLAKA" data-ar="دار المملكة">DAR AL-MAMLAKA</span>
-    </a>
-
-    <div class="nav-links">
-      <a href="#act1" data-en="Cinema Intro" data-ar="البداية">Cinema Intro</a>
-      <a href="#act2" data-en="Destinations Gallery" data-ar="معرض الوجهات">Destinations Gallery</a>
-      <a href="#act3" data-en="3D Floor Slices" data-ar="الطوابق ثلاثية الأبعاد">3D Floor Slices</a>
-      <a href="#act4" data-en="Masterplan" data-ar="المخطط المعماري">Masterplan</a>
+  <!-- TOP ARCHITECTURAL HUD -->
+  <header class="top-hud">
+    <div class="brand-block">
+      <div class="brand-title" data-i18n="brandTitle">DAR AL-MAMLAKA</div>
+      <div class="brand-sub">
+        <span data-i18n="villaTag">VILLA 01</span>
+        <span class="dot">·</span>
+        <span id="hudFloorLabel" data-i18n="viewArrival">ARRIVAL</span>
+        <span class="dot">·</span>
+        <span data-i18n="locationTag">AL-DIRIYAH, RIYADH</span>
+      </div>
     </div>
 
-    <div class="nav-actions">
-      <button id="langToggle" class="btn-ghost">AR / عربي</button>
-      <button id="myStaysBtn" class="btn-ghost">
-        <span data-en="My Stays" data-ar="حجوزاتي">My Stays</span>
-        <span id="staysCount" class="badge-count">0</span>
+    <!-- CENTER FLOOR PILL SWITCHER (PLAYS REAL VEO 3.1 DRONE MORPH VIDEOS!) -->
+    <nav class="floor-switcher" aria-label="Floor Navigation">
+      <button class="floor-btn active" data-floor="arrival" data-i18n="navArrival">ARRIVAL</button>
+      <button class="floor-btn" data-floor="ground" data-i18n="navGround">GROUND</button>
+      <button class="floor-btn" data-floor="first" data-i18n="navFirst">FIRST</button>
+    </nav>
+
+    <div class="hud-actions">
+      <button id="langToggle" class="lang-btn">AR</button>
+      <button id="openBookingBtn" class="book-btn" data-i18n="bookViewing">BOOK A VIEWING</button>
+    </div>
+  </header>
+
+  <!-- FLOATING ROOM JUMP DROPDOWN (CUTAWAY VIEWS) -->
+  <div id="roomDropdownWrap" class="room-dropdown-wrap hidden">
+    <div class="dropdown-bar">
+      <span class="dropdown-label" data-i18n="chooseRoom">Choose a room</span>
+      <button id="dropdownToggle" class="dropdown-trigger">
+        <span id="dropdownCurrent">360° Rooms</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button id="quickReserveBtn" class="btn-gold" data-en="Reserve" data-ar="احجز الآن">Reserve</button>
     </div>
-  </nav>
-
-  <!-- ============================================================
-       ACT I: SCROLL-SCRUBBED CINEMA DOLLY & APERTURE PORTAL
-       ============================================================ -->
-  <section id="act1" class="cinema-hero-track">
-    <div class="cinema-hero-sticky">
-      <div id="heroExt" class="hero-layer-ext"></div>
-      <div id="heroInt" class="hero-layer-int"></div>
-      <div class="hero-vignette"></div>
-
-      <!-- Kinetic Split-Apart Title -->
-      <div class="hero-split-wrap">
-        <div id="heroEyebrow" class="hero-eyebrow">
-          <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 12px #10b981;"></span>
-          <span data-en="KINGDOM OF SAUDI ARABIA · PRIVATE ARCHITECTURAL STAYS" data-ar="المملكة العربية السعودية · إقامات معمارية خاصة">KINGDOM OF SAUDI ARABIA · PRIVATE ARCHITECTURAL STAYS</span>
-        </div>
-        <div class="hero-split-row">
-          <span id="wordLeft" class="hero-word font-editorial" data-en="DAR" data-ar="دار">DAR</span>
-          <span id="wordRight" class="hero-word font-editorial" style="color:var(--gold-bright);" data-en="AL-MAMLAKA" data-ar="المملكة">AL-MAMLAKA</span>
-        </div>
-        <p id="heroSub" class="hero-subtitle-fade" data-en="Scroll to step inside four architectural landmarks across Riyadh, AlUla, the Red Sea, and Diriyah — with real-time SAR/VAT reservations and private concierge." data-ar="مرّر للأسفل للدخول إلى أربع وجهات معمارية أيقونية في الرياض والعلا والبحر الأحمر والدرعية مع حجز فوري وفوترة ضريبية.">
-          Scroll to step inside four architectural landmarks across Riyadh, AlUla, the Red Sea, and Diriyah — with real-time SAR/VAT reservations and private concierge.
-        </p>
-      </div>
-
-      <!-- Floating Architectural Callout Pins -->
-      <div id="pin1" class="callout-pin" style="top:28%; left:14%;"><span class="callout-dot"></span><span>KAFD TOWER · FLOOR 26 PENTHOUSE</span></div>
-      <div id="pin2" class="callout-pin" style="top:40%; right:13%;"><span class="callout-dot"></span><span>480 M² · 360° RIYADH SKYLINE</span></div>
-      <div id="pin3" class="callout-pin" style="bottom:26%; left:18%;"><span class="callout-dot"></span><span>INSTANT SAR + 15% ZATCA VAT BOOKING</span></div>
-
-      <!-- Interior Portal Caption -->
-      <div id="portalCaption" class="portal-caption">
-        <div style="font-size:11px; letter-spacing:0.22em; color:var(--gold); font-weight:700; text-transform:uppercase; margin-bottom:8px;">LEVEL 26 · GRAND SKY MAJLIS</div>
-        <h2 class="font-editorial" data-en="Four Iconic Landmarks. One Private Key." data-ar="أربع وجهات أيقونية. مفتاح خاص واحد.">Four Iconic Landmarks. One Private Key.</h2>
-        <p data-en="Continue scrolling to enter the illuminated Saudi residence gallery." data-ar="واصل التمرير للدخول إلى معرض الوجهات المضاء.">Continue scrolling to enter the illuminated Saudi residence gallery.</p>
-      </div>
-
-      <div id="scrollCue" class="scroll-cue">
-        <span data-en="Scroll to Enter" data-ar="مرّر للدخول">Scroll to Enter</span>
-        <div class="scroll-line"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       ACT II: ASCENTA-STYLE INTERACTIVE CAMERA-ZOOM ALCOVE GALLERY
-       ============================================================ -->
-  <section id="act2" class="gallery-stage-section">
-    <div class="gallery-header">
-      <div>
-        <div style="font-size:11px; letter-spacing:0.2em; color:var(--gold); font-weight:700; text-transform:uppercase; margin-bottom:8px;" data-en="Interactive Cinema Gallery" data-ar="معرض الكاميرا التفاعلي">Interactive Cinema Gallery</div>
-        <h2 class="font-editorial" style="font-size:clamp(34px, 4.4vw, 58px); font-weight:500; line-height:1.02;" data-en="Select a Destination to Zoom In" data-ar="اختر وجهة للتقريب السينمائي">Select a Destination to Zoom In</h2>
-      </div>
-      <p style="max-width:420px; font-size:14px; color:var(--muted); line-height:1.6;" data-en="Click any spotlighted Saudi residence alcove to dolly the camera inside, inspect its interior spaces, and issue an instant SAR reservation." data-ar="اضغط على أي وجهة لتقريب الكاميرا داخلها واستعراض المساحات الداخلية وإتمام الحجز الفوري.">
-        Click any spotlighted Saudi residence alcove to dolly the camera inside, inspect its interior spaces, and issue an instant SAR reservation.
-      </p>
-    </div>
-
-    <div class="camera-viewport">
-      <div id="cameraRig" class="camera-rig"></div>
-    </div>
-
-    <!-- Sculpted Obsidian Focus Plaque (slides in on camera zoom) -->
-    <aside id="focusPlaque" class="focus-plaque"></aside>
-  </section>
-
-  <!-- ============================================================
-       ACT III: PINNED 3D FLOOR-SLICE EXPLOSION + INTERIOR LOUPE
-       ============================================================ -->
-  <section id="act3" class="explode-track">
-    <div class="explode-sticky">
-      <div class="explode-inner">
-        <div>
-          <div style="font-size:11px; letter-spacing:0.2em; color:var(--gold); font-weight:700; text-transform:uppercase; margin-bottom:8px;" data-en="Scroll-Driven Elevation Explode" data-ar="تفكيك الطوابق أثناء التمرير">Scroll-Driven Elevation Explode</div>
-          <h2 class="font-editorial" style="font-size:clamp(34px, 4vw, 52px); font-weight:500; line-height:1.04; margin-bottom:10px;" data-en="Architectural Layers in Motion" data-ar="طبقات معمارية تتحرك معك">Architectural Layers in Motion</h2>
-          <p style="font-size:14px; color:var(--muted); line-height:1.6; margin-bottom:16px;" data-en="As you scroll, each architectural level separates in 3D space. Click any floor plate or glide your cursor across the interior view to activate the detail loupe." data-ar="مع التمرير تنفصل الطوابق في الفضاء ثلاثي الأبعاد. اضغط على أي طابق أو مرّر المؤشر على الصورة لتفعيل عدسة التكبير.">
-            As you scroll, each architectural level separates in 3D space. Click any floor plate or glide your cursor across the interior view to activate the detail loupe.
-          </p>
-
-          <div id="isoStack" class="iso-stack-stage">
-            <div class="iso-plate active" data-floor="0" id="plate0">
-              <div class="iso-grid-lines"></div>
-              <div style="display:flex; justify-content:space-between; font-size:11px; letter-spacing:0.14em; color:var(--gold); font-weight:700;"><span>LEVEL 26</span><span>480 M²</span></div>
-              <div>
-                <div class="font-editorial" style="font-size:26px; font-weight:600;">The Sky Penthouse</div>
-                <div style="font-size:12px; color:var(--muted);">Grand Majlis · 360° KAFD Skyline</div>
-              </div>
-            </div>
-            <div class="iso-plate" data-floor="1" id="plate1">
-              <div class="iso-grid-lines"></div>
-              <div style="display:flex; justify-content:space-between; font-size:11px; letter-spacing:0.14em; color:var(--gold); font-weight:700;"><span>LEVEL 22</span><span>340 M²</span></div>
-              <div>
-                <div class="font-editorial" style="font-size:26px; font-weight:600;">Chef’s Marble Salon</div>
-                <div style="font-size:12px; color:var(--muted);">Private Culinary Bar &amp; Night Terrace</div>
-              </div>
-            </div>
-            <div class="iso-plate" data-floor="2" id="plate2">
-              <div class="iso-grid-lines"></div>
-              <div style="display:flex; justify-content:space-between; font-size:11px; letter-spacing:0.14em; color:var(--gold); font-weight:700;"><span>LEVEL 18</span><span>290 M²</span></div>
-              <div>
-                <div class="font-editorial" style="font-size:26px; font-weight:600;">Najdi Courtyard Suite</div>
-                <div style="font-size:12px; color:var(--muted);">Reflection Pool &amp; Private Oasis</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interior Stage + Interactive Circular Detail Loupe -->
-        <div id="loupeStage" class="loupe-stage" data-cursor="INSPECT">
-          <img id="loupeImg" class="loupe-img" src="assets/penthouse_majlis.jpg" alt="Architectural Interior" />
-          <div class="loupe-scrim"></div>
-          <div id="magnifierLens" class="magnifier-lens"></div>
-          <div class="loupe-caption">
-            <div>
-              <div id="loupeTag" style="font-size:11px; letter-spacing:0.18em; color:var(--gold); font-weight:700; text-transform:uppercase;">LEVEL 26 · KAFD RIYADH</div>
-              <h3 id="loupeTitle" class="font-editorial" style="font-size:34px; font-weight:500;">Grand Sky Majlis</h3>
-              <p id="loupeDesc" style="font-size:13px; color:rgba(246,243,236,0.82); max-width:440px; margin-top:4px;">Hover anywhere on the interior to inspect finishes with the optical detail loupe.</p>
-            </div>
-            <button id="loupeBookBtn" class="btn-gold">Reserve Level</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       ACT IV: 3D WIREFRAME MASTERPLAN (Warm Editorial Contrast)
-       ============================================================ -->
-  <section id="act4" class="wireframe-band">
-    <div class="wireframe-inner">
-      <div>
-        <div style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#876322; font-weight:700; margin-bottom:8px;" data-en="Kingdom Spatial Masterplan" data-ar="المخطط المعماري للمملكة">Kingdom Spatial Masterplan</div>
-        <h2 class="font-editorial" style="font-size:clamp(34px, 4.2vw, 54px); font-weight:500; line-height:1.04; margin-bottom:14px;" data-en="Shaping Spaces That Endure" data-ar="تصميم مساحات خالدة في قلب المملكة">Shaping Spaces That Endure</h2>
-        <p style="font-size:15px; line-height:1.7; color:#3c4352;" data-en="Move your cursor over the 3D architectural model to orbit the skyline geometry — uniting KAFD's faceted towers, AlUla's canyon pavilions, Umluj's coral villas, and Diriyah's Najdi courtyards inside one live booking platform." data-ar="حرّك المؤشر فوق النموذج المعماري ثلاثي الأبعاد لاستعراض التكوين الهندسي الذي يجمع أبراج كافد وملاذات العلا وفلل البحر الأحمر وعمارة الدرعية النجدية.">
-          Move your cursor over the 3D architectural model to orbit the skyline geometry — uniting KAFD's faceted towers, AlUla's canyon pavilions, Umluj's coral villas, and Diriyah's Najdi courtyards inside one live booking platform.
-        </p>
-        <div class="coord-grid">
-          <div class="coord-item"><div class="coord-val">24.7648° N · KAFD</div><div class="coord-city">Riyadh Sky Tower</div></div>
-          <div class="coord-item"><div class="coord-val">26.6174° N · ASHAR</div><div class="coord-city">AlUla Canyon Pavilion</div></div>
-          <div class="coord-item"><div class="coord-val">25.5621° N · UMLUJ</div><div class="coord-city">Red Sea Coral Villa</div></div>
-          <div class="coord-item"><div class="coord-val">24.7332° N · AT-TURAIF</div><div class="coord-city">Diriyah Najdi Estate</div></div>
-        </div>
-      </div>
-
-      <div class="wireframe-canvas-wrap" data-cursor="ORBIT">
-        <canvas id="archCanvas"></canvas>
-        <div style="position:absolute; bottom:14px; left:16px; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#555d6b; font-weight:700;">
-          INTERACTIVE 3D WIREFRAME · MOVE CURSOR TO ORBIT
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       ACT V: REFRACTIVE LIQUID-GLASS FOOTER (Video 3 inspired!)
-       ============================================================ -->
-  <footer class="liquid-footer-wrap">
-    <div class="footer-marquee" aria-hidden="true">
-      <img src="assets/riyadh_tower.jpg" alt="" />
-      <img src="assets/alula_desert.jpg" alt="" />
-      <img src="assets/red_sea_villa.jpg" alt="" />
-      <img src="assets/diriyah_heritage.jpg" alt="" />
-      <img src="assets/penthouse_majlis.jpg" alt="" />
-      <img src="assets/chef_kitchen.jpg" alt="" />
-      <img src="assets/riyadh_tower.jpg" alt="" />
-      <img src="assets/alula_desert.jpg" alt="" />
-      <img src="assets/red_sea_villa.jpg" alt="" />
-      <img src="assets/diriyah_heritage.jpg" alt="" />
-    </div>
-
-    <div class="footer-watermark font-editorial">DAR AL-MAMLAKA</div>
-
-    <div id="liquidCard" class="liquid-glass-card">
-      <div class="liquid-grid">
-        <div>
-          <div class="brand-mark" style="margin-bottom:14px;">
-            <div class="brand-box">DM</div>
-            <span class="brand-title">DAR AL-MAMLAKA</span>
-          </div>
-          <p style="font-size:14px; line-height:1.65; color:rgba(246,243,236,0.85); max-width:360px;">
-            Curated architectural stays and private viewings across Riyadh, AlUla, the Red Sea, and Diriyah — with instant SAR/VAT invoicing and 24/7 concierge.
-          </p>
-          <form id="newsletterForm" class="newsletter-form">
-            <input id="newsletterEmail" type="email" required placeholder="Enter email for private releases..." />
-            <button type="submit" class="btn-gold">Join</button>
-          </form>
-          <div id="newsletterMsg" style="font-size:12px; color:#34d399; margin-top:8px; min-height:18px;"></div>
-        </div>
-
-        <div class="footer-col">
-          <h4>Destinations</h4>
-          <a href="#act2" onclick="zoomToAlcove('riyadh')">KAFD Riyadh</a>
-          <a href="#act2" onclick="zoomToAlcove('alula')">AlUla Ashar Valley</a>
-          <a href="#act2" onclick="zoomToAlcove('redsea')">Red Sea Umluj</a>
-          <a href="#act2" onclick="zoomToAlcove('diriyah')">Diriyah At-Turaif</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>Concierge</h4>
-          <a href="#act2">Private Stays</a>
-          <a href="#act2">VIP Property Viewings</a>
-          <a href="#act3">3D Floor Explorer</a>
-          <a href="#act4">Spatial Masterplan</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>Offices</h4>
-          <a href="#act2">KAFD Tower 4, Riyadh</a>
-          <a href="#act2">AlUla Old Town</a>
-          <a href="#act2">ZATCA 15% VAT Ready</a>
-          <a href="mailto:concierge@dar-almamlaka.sa">concierge@dar-almamlaka.sa</a>
-        </div>
-      </div>
-
-      <div class="liquid-bottom">
-        <span>© 2026 Dar Al-Mamlaka Signature Residences · Kingdom of Saudi Arabia</span>
-        <span>Crafted by Yaseen Sharif · Cinema Scroll &amp; Interactive Booking Architecture</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- BOOKING & MY STAYS DRAWER -->
-  <div id="drawerBackdrop" class="drawer-backdrop">
-    <div id="drawerPanel" class="drawer-panel"></div>
+    <div id="dropdownMenu" class="dropdown-menu hidden"></div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <!-- FULLSCREEN CINEMA STAGE (16:9 LOCKED SO PINS & VIDEOS MATCH PIXEL-FOR-PIXEL!) -->
+  <main class="cinema-viewport">
+    <div class="cinema-frame" id="cinemaFrame">
+      <!-- STATIC KEYFRAMES (LAYERED PIXEL-ALIGNED DAY + NIGHT) -->
+      <img id="imgArrival" src="01_keyframes/01_arrival.jpg" alt="Villa 01 Exterior Twilight" class="stage-media active" draggable="false" />
+
+      <div id="layerGround" class="stage-media floor-group">
+        <img src="01_keyframes/02_ground_day.jpg" alt="Ground Floor Day Cutaway" class="full-img" draggable="false" />
+        <img id="groundNightImg" src="01_keyframes/02_ground_night.jpg" alt="Ground Floor Night Cutaway" class="full-img night-overlay" draggable="false" />
+      </div>
+
+      <div id="layerFirst" class="stage-media floor-group">
+        <img src="01_keyframes/03_first_day.jpg" alt="First Floor Day Cutaway" class="full-img" draggable="false" />
+        <img id="firstNightImg" src="01_keyframes/03_first_night.jpg" alt="First Floor Night Cutaway" class="full-img night-overlay" draggable="false" />
+      </div>
+
+      <!-- PRELOADED REAL VEO 3.1 FORWARD & REVERSE DRONE MORPH VIDEOS (smart-loaded after hero) -->
+      <video id="vidA2G" src="02_transitions/a2g_fwd.mp4" muted playsinline preload="auto" class="transition-vid"></video>
+      <video id="vidG2A" src="02_transitions/g2a_rev.mp4" muted playsinline preload="metadata" class="transition-vid"></video>
+      <video id="vidG2F" src="02_transitions/g2f_fwd.mp4" muted playsinline preload="metadata" class="transition-vid"></video>
+      <video id="vidF2G" src="02_transitions/f2g_rev.mp4" muted playsinline preload="metadata" class="transition-vid"></video>
+
+      <div id="arrivalVignette" class="arrival-vignette"></div>
+
+      <!-- PRECISION HOTSPOT PINS -->
+      <div id="pinsOverlay" class="pins-overlay"></div>
+    </div>
+  </main>
+
+  <!-- ARRIVAL BOTTOM BAR -->
+  <div id="arrivalBottomBar" class="arrival-bottom-bar">
+    <div class="eyebrow" data-i18n="eyebrow">RIYADH SIGNATURE RESIDENCE · VEO 3.1 CINEMA EDITION</div>
+    <h1 class="arrival-heading">
+      <span data-i18n="exploreVilla">Explore Villa 01</span>
+      <span class="arrival-sub-inline" data-i18n="exploreSub">Al-Diriyah · 1,240 m² · SAR 28.5M</span>
+    </h1>
+    <div class="quick-cards" id="quickCards"></div>
+  </div>
+
+  <!-- DAY <-> NIGHT LIGHTING SLIDER (CUTAWAY VIEWS) -->
+  <div id="lightingBar" class="lighting-bar hidden">
+    <div class="lighting-time-pill" id="lightingTimeBadge">8:45 PM</div>
+    <div class="lighting-track-row">
+      <button class="light-icon-btn" id="btnDay" aria-label="Midday">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <input type="range" id="lightingSlider" min="0" max="100" value="100" aria-label="Day to Night Lighting" />
+      <button class="light-icon-btn" id="btnNight" aria-label="Night">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- TRUE 360° THREE.JS SPHERE VIEWER MODAL + LIVE COMPASS RADAR -->
+  <div id="roomModal" class="room-modal hidden" role="dialog" aria-modal="true">
+    <div class="room-modal-backdrop" id="roomModalBackdrop"></div>
+    <div class="room-modal-card">
+      <div class="viewer-canvas-wrap" id="viewerCanvasWrap">
+        <canvas id="panoCanvas"></canvas>
+
+        <div class="compass-widget">
+          <svg viewBox="0 0 64 64" class="compass-svg">
+            <circle cx="32" cy="32" r="29" fill="rgba(10,10,12,0.62)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+            <g id="compassCone" transform="rotate(0 32 32)">
+              <path d="M32 32 L18 9 A27 27 0 0 1 46 9 Z" fill="rgba(224,184,120,0.4)"/>
+              <line x1="32" y1="32" x2="32" y2="6" stroke="#f6e3be" stroke-width="1.4" stroke-linecap="round"/>
+            </g>
+            <circle cx="32" cy="32" r="3" fill="#fff"/>
+          </svg>
+          <div>
+            <div class="compass-deg" id="compassDeg">0°</div>
+            <div class="compass-sub">INTERACTIVE · HD</div>
+          </div>
+        </div>
+
+        <button id="closeRoomModal" class="modal-close-btn" aria-label="Close">✕</button>
+        <button id="prevRoomBtn" class="room-nav-arrow left" aria-label="Previous">‹</button>
+        <button id="nextRoomBtn" class="room-nav-arrow right" aria-label="Next">›</button>
+        <div class="drag-hint" id="dragHint" data-i18n="dragHint">DRAG TO LOOK AROUND · SCROLL TO ZOOM</div>
+      </div>
+
+      <div class="room-modal-footer">
+        <div>
+          <div class="room-kicker" id="modalRoomKicker">VILLA 01 · GROUND FLOOR · ROOM 01</div>
+          <div class="room-title-row">
+            <h2 id="modalRoomTitle">Grand Majlis</h2>
+            <span class="room-subtitle" id="modalRoomSub">Double-height · Pool & KAFD view</span>
+          </div>
+        </div>
+        <button id="modalBookBtn" class="book-btn compact" data-i18n="bookViewing">BOOK A VIEWING</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVATE VIEWING DRAWER -->
+  <aside id="bookingDrawer" class="booking-drawer hidden">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <div class="eyebrow" data-i18n="privateOffice">PRIVATE CLIENT OFFICE · RIYADH</div>
+          <h3 data-i18n="reserveViewing">Reserve Private Viewing</h3>
+        </div>
+        <button id="closeDrawerBtn" class="modal-close-btn static">✕</button>
+      </div>
+      <div class="price-summary-card">
+        <div class="price-row"><span data-i18n="unitLabel">Residence</span><strong>Villa 01 · Al-Diriyah (1,240 m²)</strong></div>
+        <div class="price-row"><span data-i18n="baseLabel">Base Valuation</span><span>SAR 28,500,000</span></div>
+        <div class="price-row"><span data-i18n="taxLabel">ZATCA RETT / Tax (5%)</span><span>SAR 1,425,000</span></div>
+        <div class="price-row total"><span data-i18n="totalLabel">Total Allocation</span><strong>SAR 29,925,000</strong></div>
+      </div>
+      <form id="bookingForm" class="booking-form">
+        <label><span data-i18n="fullName">Full Name</span><input type="text" required placeholder="Abdullah Al-Saud" /></label>
+        <label><span data-i18n="contact">WhatsApp or Email</span><input type="text" required placeholder="+966 5X XXX XXXX" /></label>
+        <button type="submit" class="submit-btn" data-i18n="confirmBtn">CONFIRM APPOINTMENT</button>
+        <div id="bookingSuccess" class="booking-success hidden" data-i18n="bookingSuccess">Appointment registered. Our Riyadh advisor will contact you shortly.</div>
+      </form>
+    </div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -1,22 +1,17 @@
-# DAR AL-MAMLAKA — Saudi Signature Residences (Cinema Edition)
+# Dar Al-Mamlaka — Villa 01 Cinema Interactive Experience
 
-An interactive, cinema-choreographed architectural showcase and private-residences booking platform uniting four iconic Saudi destinations (**Riyadh KAFD Sky Tower**, **AlUla Ashar Canyon Pavilion**, **Red Sea Umluj Coral Villa**, and **Diriyah At-Turaif Najdi Residence**).
+Interactive luxury architectural showcase for **Villa 01, Al-Diriyah (Riyadh)** featuring real-time Veo 3.1 forward/reverse drone transitions, pixel-aligned day-to-night cutaway lighting, bilingual English/Arabic RTL support, and **12 native `2720×1530` interactive room views**.
+
+## Live Demo
+https://yaso-moha.github.io/dar-almamlaka-residences/
 
 ## Highlights
-- **Act I — Scroll-Scrubbed Cinema Dolly (`Lenis` + `GSAP ScrollTrigger`):** Smooth tower zoom-in, split-apart monumental typography, floating architectural callout pins, and a seamless interior transition into Level 26 Grand Sky Majlis.
-- **Act II — Interactive Camera-Zoom Alcove Gallery:** Four spotlighted architectural alcoves with 3D mouse-tilt parallax. Clicking any alcove dollies and pans the camera straight onto that residence while revealing a sculpted obsidian detail plaque with an in-alcove 3-view switcher and instant booking action.
-- **Act III — 3D Isometric Floor-Slice Explosion + Optical Detail Loupe:** Scroll-driven separation of 3 isometric glass floor plates (`Level 26`, `Level 22`, `Level 18`) synced with an interactive `2.15×` circular magnifier loupe.
-- **Act IV — Interactive 3D Wireframe Masterplan:** Mouse-orbiting HTML5 3D architectural skyline with live Kingdom coordinates and automatic `IntersectionObserver` pausing when off-screen.
-- **Act V — Refractive Liquid-Glass Footer & Live SAR/VAT Booking Engine:** Frosted specular glass footer floating over a panning architectural strip, paired with a stateful reservation drawer featuring auto-calculated nights, concierge add-ons, **15% ZATCA VAT SAR invoicing**, generated `DM-2026-XXXX` receipts persisted in `localStorage` (**My Stays**), and a live **AR / EN RTL toggle**.
+- **Real Veo 3.1 Forward & Reverse Drone Transitions** (`1.25×`, `24 fps`, near-lossless `CRF 10`): smooth transitions between **Arrival → Ground → First** and back, smart-loaded after the hero screen renders.
+- **Pixel-Aligned Day ↔ Night Lighting Slider:** seamless transition from midday (`12:30 PM`) to twilight (`8:45 PM`) on both Ground and First floor architectural cutaways.
+- **12 Native `2720×1530` Interactive Rooms (Three.js):** seam-clamped front-arc camera (`-68°` to `+68°`, straight vertical walls, crisp linear filtering with zero mipmap blur) covering Grand Majlis, Infinity Pool, Two-Car Gallery, Grand Atrium & Piano, Show Kitchen, Formal Dining, Shaded Pergola, Master Suite, Walk-In Dressing, Travertine Spa Bath, Executive Study, and Private Cinema.
+- **Full Bilingual UI (`EN` / `AR` RTL)** & Private Viewing booking drawer with ZATCA 5% RETT calculation.
 
-## Run Locally
-No build step required — serve the directory with any static HTTP server:
-```bash
-npx serve .
-```
-Or open via Node/Python HTTP server (`python -m http.server 4173`) and visit `http://127.0.0.1:4173`.
-
-## Author
-**Yaseen Sharif** — AI & Software Engineer  
-- GitHub: [github.com/Yaso-Moha](https://github.com/Yaso-Moha)
-- LinkedIn: [linkedin.com/in/yaseen-sharif-aba6b339b](https://www.linkedin.com/in/yaseen-sharif-aba6b339b)
+## Built With
+- Vanilla HTML / CSS / ES Modules
+- [Three.js](https://threejs.org/) (`0.178.0`) interactive WebGL sphere viewer
+- GitHub Pages (GitHub Actions automated deployment)
